@@ -1,81 +1,91 @@
-# GitHub 運用ガイド (TripLink)
+# GitHub 運用ガイド (TripLink) - Publicリポジトリ版
 
-チーム開発を円滑かつ安全に進めるためのGitHub設定ルール。
+チーム開発を円滑に進めるためのGitHub設定ルール。
+今回は**個人アカウントのPublic（公開）リポジトリ ＋ Vercel Hobbyプラン**を使用します。
 
-<br>
-
-## 1. 前提: Organizationの作成
-個人アカウントのリポジトリではなく、**Organization（組織アカウント）**を作成し、その中に `triplink` リポジトリを作成する。
-
-*   **メリット**: メンバーの入れ替わりに対応しやすく、チーム（Dev, Design等）ごとの権限管理が可能。
-*   **プラン**: FreeプランでOK（Privateリポジトリも無料）。
+> ⚠️ **セキュリティ重要事項**:<br>
+> 公開リポジトリのため、世界中の誰もがコードを閲覧できます。
+> **APIキー、パスワード、`.env.local` ファイルなどは絶対にコミットしないでください。**
 
 <br>
 
-## 2. メンバー権限の割り当て (Roles)
+## 1. 前提: リポジトリの作成
 
-GitHubの「Settings > Collaborators and teams」での設定目安。
+代表者1名の個人アカウントでリポジトリを管理します。
 
-| アジャイルの役割 | GitHubの権限 (Role) | 具体的な操作権限 |
+*   **構成**: 代表者（Owner）の個人アカウント内に `triplink` リポジトリを作成。
+*   **Visibility**: **Public** (公開)。
+*   **Vercel連携**: OwnerのVercelアカウント（Hobbyプラン）で連携。
+*   **コスト**: 完全無料。
+
+<br>
+
+## 2. メンバーの招待 (Collaborators)
+
+`Settings` > `Collaborators` > `Add people` から、開発メンバーのアカウントを招待します。
+
+| アジャイルの役割 | GitHub上の扱い | 操作権限 |
 | :--- | :--- | :--- |
-| **Tech Lead / Setupper** | **Admin** | リポジトリ設定変更、メンバー招待、誤ったプッシュの強制修正、リポジトリ削除。 |
-| **開発メンバー (Dev)** | **Write** | コードのプッシュ、ブランチ作成、Pull Request作成・マージ、Issue管理。 |
-| **PO / SM / Designer** | **Triage** または **Read** | **Triage**: Issueの作成・整理が可能（コードは見れるが触れない）。<br>**Read**: 閲覧のみ。 |
-
-> 💡 **ポイント**:
-> 基本的に開発メンバー全員に `Write` 権限を与えますが、**「mainブランチへの直接プッシュ」はシステム側で禁止**します（後述）。
+| **Owner (代表者)** | **Repository Owner** | 全権限（リポジトリ設定、Vercel連携、メンバー管理）。 |
+| **Dev / Designer** | **Collaborator** | コードのプッシュ、PR作成・マージ、Issue管理。 |
 
 <br>
 
-## 3. ブランチ保護ルール (Branch Protection Rules) 【重要】
+## 3. ブランチ保護ルール (Branch Protection Rules)
 
-事故（動かないコードの混入）を防ぐため、メインのブランチを守ります。
-`Settings` > `Branches` > `Add branch protection rule` から設定。
+リポジトリを**Public**にしたことで、無料プランでもシステムによる制限機能が利用可能です。
+事故を防ぐため、必ず設定を行ってください。
+
+`Settings` > `Branches` > `Add branch protection rule` から設定します。
 
 ### 対象ブランチ: `main`
 
-| 設定項目 (UI表記) | 推奨設定 | 理由 |
+以下の設定にチェックを入れ、`Create` してください。
+
+| 設定項目 (UI表記) | 設定 | 理由 |
 | :--- | :--- | :--- |
-| **Require a pull request before merging** | **ON** | 必ずプルリクエスト(PR)経由でマージさせるため。 |
-| └ *Require approvals* | **1名** | 最低1人のコードレビューを必須にする。自分一人でマージできないようにする。 |
-| **Require status checks to pass before merging** | **ON** | Vercelのビルドテストが通らないとマージできないようにする。 |
-| └ *Status check to require* | `Vercel` | (Vercel連携後に選択可能になります) |
-| **Do not allow bypassing the above settings** | **ON** | 管理者(Admin)であっても、上記ルールを無視できないようにする。 |
+| **Require a pull request before merging** | **ON** | `main` への直接プッシュをシステム的に禁止し、必ずPRを経由させる。 |
+| └ *Require approvals* | **1名** | 最低1人のレビュー（承認）がないとマージボタンが押せないようにする。 |
+| **Require status checks to pass before merging** | **ON** | Vercelのビルドが成功しないとマージできないようにする。 |
+| └ *Status check to require* | `Vercel` | (検索窓で "Vercel" を検索して選択) |
+| **Do not allow bypassing the above settings** | **ON** | 管理者(Owner)であっても、このルールを無視できないようにする。 |
 
 <br>
 
 ## 4. Vercel との連携設定
 
-Next.jsをデプロイするため、GitHubリポジトリとVercelを接続します。
+**リポジトリのOwner**（所有者）が以下の作業を行います。
 
 1.  **Vercel** にログインし、「Add New Project」を選択。
-2.  GitHub Organization の `triplink` リポジトリを選択。
+2.  GitHubアカウントの `triplink` リポジトリを選択。
 3.  **Deploy** を実行。
-4.  これで、「Pull Requestを作成するたびにプレビュー環境が自動生成」されるようになります。
+    *   *※Environment Variablesの設定画面で、APIキーなどの環境変数を忘れずに設定してください（コードには書かない！）。*
+4.  連携完了後、PRごとのプレビュー環境が自動生成されます。
 
 <br>
 
-## 5. 開発ワークフロー（ルール）
+## 5. 開発ワークフロー
 
-GitHub権限に基づいた、日々の開発の流れ。
+システムによる保護が有効になっているため、以下のフローに従わないとエラーになります。
 
-1.  **Issue作成**: やるべきタスクをIssueに書く。
-2.  **ブランチ作成**: `main` から新しいブランチを切る（例: `feat/login-ui`）。
-3.  **コミット & プッシュ**: 作業してGitHubへプッシュ。
+1.  **Issue作成**: タスクをIssueに書く。
+2.  **ブランチ作成**: `main` から作業用ブランチを切る（例: `feat/login-ui`）。
+3.  **コミット & プッシュ**: GitHubへプッシュ。
 4.  **Pull Request (PR) 作成**: `main` に向けてPRを作成。
-5.  **自動テスト**: Vercelが自動でビルドチェックを行う（失敗したらマージ不可）。
-6.  **レビュー**: チームメンバー1名以上にReviewを依頼し、承認(Approve)をもらう。
-7.  **マージ**: 承認され、Vercelチェックが通ったら `Merge` ボタンを押す。
+5.  **自動テスト**: Vercelのビルドが走ります（失敗するとマージブロックされます）。
+6.  **レビュー依頼**: 右サイドバーの `Reviewers` からメンバーを指定。
+7.  **マージ**:
+    *   メンバーが「Files changed」タブから `Review changes` > `Approve` を実行。
+    *   **承認(Approve)** と **Vercelの成功(✅)** が揃うと、`Merge pull request` ボタンが押せるようになります。
 
 <br>
 
 ## 6. (オプション) Issue/Project設定
 
-アジャイルのカンバンボードとしてGitHub Projectsを使う場合の設定。
+アジャイルのカンバンボードとしてGitHub Projectsを利用します。
 
 *   リポジトリの `Projects` タブから「Board」形式で新規作成。
 *   カラム設定: `To Do`, `In Progress`, `Done`。
 *   **Automation (Workflows)** をONにする:
-    *   PRが作成されたら `In Progress` に移動。
-    *   PRがマージされたら `Done` に移動。
-    *   これにより、手動でステータスを動かす手間が省けます。
+    *   PR作成時 → `In Progress` へ移動。
+    *   PRマージ時 → `Done` へ移動。
