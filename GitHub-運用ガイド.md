@@ -9,7 +9,36 @@
 
 <br>
 
-## 1. 前提: リポジトリの作成
+## 1. 開発ワークフロー
+
+システムによる保護が有効になっているため、以下のフローに従わないとエラーになります。
+
+1.  **Issue作成**: タスクをIssueに書く。
+2.  **ブランチ作成**: `main` から作業用ブランチを切る（例: `feat/login-ui`）。
+3.  **コミット & プッシュ**: GitHubへプッシュ。
+4.  **Pull Request (PR) 作成**: `main` に向けてPRを作成。
+5.  **自動テスト**: Vercelのビルドが走ります（失敗するとマージブロックされます）。
+6.  **レビュー依頼**: 右サイドバーの `Reviewers` からメンバーを指定。
+7.  **マージ**:
+    *   メンバーが「Files changed」タブから `Review changes` > `Approve` を実行。
+    *   **承認(Approve)** と **Vercelの成功(✅)** が揃うと、`Merge pull request` ボタンが押せるようになります。
+
+<br>
+
+## 2. (オプション) Issue/Project設定
+
+アジャイルのカンバンボードとしてGitHub Projectsを利用します。
+
+*   リポジトリの `Projects` タブから「Board」形式で新規作成。
+*   カラム設定: `To Do`, `In Progress`, `Done`。
+*   **Automation (Workflows)** をONにする:
+    *   PR作成時 → `In Progress` へ移動。
+    *   PRマージ時 → `Done` へ移動。
+
+<br>
+
+
+## 3. 前提: リポジトリの作成
 
 代表者1名の個人アカウントでリポジトリを管理します。
 
@@ -20,7 +49,7 @@
 
 <br>
 
-## 2. メンバーの招待 (Collaborators)
+## 4. メンバーの招待 (Collaborators)
 
 `Settings` > `Collaborators` > `Add people` から、開発メンバーのアカウントを招待します。
 
@@ -31,7 +60,7 @@
 
 <br>
 
-## 3. ブランチ保護ルール (Branch Protection Rules)
+## 5. ブランチ保護ルール (Branch Protection Rules)
 
 リポジトリを**Public**にしたことで、無料プランでもシステムによる制限機能が利用可能です。
 事故を防ぐため、必ず設定を行ってください。
@@ -52,7 +81,7 @@
 
 <br>
 
-## 4. Vercel との連携設定
+## 6. Vercel との連携設定
 
 **リポジトリのOwner**（所有者）が以下の作業を行います。
 
@@ -61,31 +90,3 @@
 3.  **Deploy** を実行。
     *   *※Environment Variablesの設定画面で、APIキーなどの環境変数を忘れずに設定してください（コードには書かない！）。*
 4.  連携完了後、PRごとのプレビュー環境が自動生成されます。
-
-<br>
-
-## 5. 開発ワークフロー
-
-システムによる保護が有効になっているため、以下のフローに従わないとエラーになります。
-
-1.  **Issue作成**: タスクをIssueに書く。
-2.  **ブランチ作成**: `main` から作業用ブランチを切る（例: `feat/login-ui`）。
-3.  **コミット & プッシュ**: GitHubへプッシュ。
-4.  **Pull Request (PR) 作成**: `main` に向けてPRを作成。
-5.  **自動テスト**: Vercelのビルドが走ります（失敗するとマージブロックされます）。
-6.  **レビュー依頼**: 右サイドバーの `Reviewers` からメンバーを指定。
-7.  **マージ**:
-    *   メンバーが「Files changed」タブから `Review changes` > `Approve` を実行。
-    *   **承認(Approve)** と **Vercelの成功(✅)** が揃うと、`Merge pull request` ボタンが押せるようになります。
-
-<br>
-
-## 6. (オプション) Issue/Project設定
-
-アジャイルのカンバンボードとしてGitHub Projectsを利用します。
-
-*   リポジトリの `Projects` タブから「Board」形式で新規作成。
-*   カラム設定: `To Do`, `In Progress`, `Done`。
-*   **Automation (Workflows)** をONにする:
-    *   PR作成時 → `In Progress` へ移動。
-    *   PRマージ時 → `Done` へ移動。
