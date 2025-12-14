@@ -94,4 +94,4 @@ Teams から次の操作が可能です：
 | @GitHub Notifications signin | GitHub に接続 |
 | @GitHub Notifications signout | GitHub 接続解除 |
 
-@GitHub Notificationsはbotを__メンション
+@GitHub Notificationsはbotをメンション
