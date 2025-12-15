@@ -26,7 +26,7 @@ erDiagram
         string title "旅行タイトル"
         date start_date "開始日"
         date end_date "終了日"
-        string cover_image_url "カバー画像URL"
+        string cover_image_url "カバー画像URL(追加したい機能)"
         string invite_code "招待用コード/トークン"
         timestamp created_at "作成日時"
     }
