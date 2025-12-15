@@ -16,8 +16,7 @@ erDiagram
         string password "パスワード"
         string email "メールアドレス"
         string display_name "表示名"
-        string avatar_url "アイコン画像URL"
-        timestamp created_at "作成日時"
+        string avatar_url "アイコン画像URL(あとから追加したい)"
     }
 
     %% 旅行プロジェクト（親テーブル）
