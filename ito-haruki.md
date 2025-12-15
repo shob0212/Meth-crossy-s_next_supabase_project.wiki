@@ -1,0 +1,1 @@
+[PromiseとAsync/Awaitについて](https://qiita.com/ta1m1kam/items/d60ab1ecdcb6aef82eca)←よめ
