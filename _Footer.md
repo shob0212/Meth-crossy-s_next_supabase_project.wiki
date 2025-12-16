@@ -21,3 +21,4 @@
 - ## ## Qiita
   - [# triplink 開発の流れ](https://qiita.com/shob4m_n/private/54512a58a9bbe60875e4)
   - [GitHub上にないブランチの削除をVSCodeにも反映させるオプション --prune について](https://qiita.com/shob4m_n/private/a2b4d8cbe69a050fff41)
+　- [Gitでローカル未追跡ファイルやディレクトリを一括削除する方法](https://qiita.com/shob4m_n/private/2e68724094a9bf748083)
