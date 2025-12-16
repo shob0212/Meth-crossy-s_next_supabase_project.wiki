@@ -19,5 +19,5 @@
   - [[櫻井です]]
 
 - ## ## Qiita
-　- [React プロジェクトを Next.js（App Router）に移行する際のベストプラクティス](https://qiita.com/shob4m_n/private/54512a58a9bbe60875e4)
-　- [GitHub上にないブランチの削除をVSCodeにも反映させるオプション --prune について](https://qiita.com/shob4m_n/private/a2b4d8cbe69a050fff41)
+  - [React プロジェクトを Next.js（App Router）に移行する際のベストプラクティス](https://qiita.com/shob4m_n/private/54512a58a9bbe60875e4)
+  - [GitHub上にないブランチの削除をVSCodeにも反映させるオプション --prune について](https://qiita.com/shob4m_n/private/a2b4d8cbe69a050fff41)
