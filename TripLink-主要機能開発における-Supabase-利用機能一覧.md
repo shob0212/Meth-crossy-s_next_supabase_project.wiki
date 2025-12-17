@@ -1,4 +1,3 @@
-# TripLink 主要機能開発における Supabase 利用機能一覧
 
 本資料では、TripLink の DB 構造（ER図）を前提として、
 各主要機能を実現するために使用する Supabase の機能を整理する。
