@@ -17,7 +17,7 @@ erDiagram
         string email "メールアドレス"
         string display_name "表示名"
         string avatar_url "アイコン画像URL(あとから追加したい)"
-          null create_day "作成日時"
+          Date create_day "作成日時"
     }
 
     %% 旅行プロジェクト（親テーブル）
