@@ -10,15 +10,17 @@
 
 ```mermaid
 erDiagram
-    %% ユーザー管理
-    USERS {
-        uuid id PK "ユーザーID"
-        %% Supabse Authを使うためUsersテーブルから削除：（string password "パスワード"）
-        string email "メールアドレス"
-        string display_name "表示名"
-        string avatar_url "アイコン画像URL(あとから追加したい)"
-          Date create_day "作成日時"
-    }
+   %% ユーザー管理
+USERS {
+    text id PK "ユーザーID"
+    uuid auth_id FK "SupabaseAuthとの紐づけを行う"
+    %% Supabase Authを使うためUsersテーブルから削除：（string password "パスワード"）
+    string email "メールアドレス"
+    string display_name "表示名"
+    string avatar_url "アイコン画像URL(あとから追加したい)"
+    Date create_day "作成日時"
+}
+
 
     %% 旅行プロジェクト（親テーブル）
     TRIPS {
