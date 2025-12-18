@@ -13,7 +13,7 @@ erDiagram
     %% ユーザー管理
     USERS {
         uuid id PK "ユーザーID"
-        string password "パスワード"
+        %% Supabse Authを使うためUsersテーブルから削除：（string password "パスワード"）
         string email "メールアドレス"
         string display_name "表示名"
         string avatar_url "アイコン画像URL(あとから追加したい)"
