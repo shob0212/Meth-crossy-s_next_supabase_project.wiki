@@ -14,9 +14,13 @@
   - [[GitHubとTeamsの連携]]
   - [[バックログ(やるべきこと)の管理方法]]
 
+- ## ## Supabase
+  - [[TripLink-主要機能開発における-Supabase-利用機能一覧]]
+
 - ## ## 勉強系
   - [[勉強した用語(木原)]]
   - [[櫻井です]]
+  - [[ito-haruki]]
 
 - ## ## Qiita
   - [# triplink 開発の流れ](https://qiita.com/shob4m_n/private/54512a58a9bbe60875e4)
